@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prism — Social Studio for Visual Creators & Teams</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#2563eb',
+                            violet: '#7c3aed',
+                            pink: '#ec4899',
+                            coral: '#f97316',
+                            red: '#ef4444',
+                            plum: '#180e29',
+                            dark: '#0c0714',
+                            lime: '#84cc16'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif']
+                    },
+                    animation: {
+                        'marquee-slow': 'marquee 35s linear infinite',
+                        'marquee-fast': 'marquee 20s linear infinite',
+                        'pulse-glow': 'pulseGlow 6s ease-in-out infinite alternate',
+                        'float': 'float 5s ease-in-out infinite',
+                        'float-delayed': 'float 5s ease-in-out 2.5s infinite'
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' }
+                        },
+                        pulseGlow: {
+                            '0%': { opacity: '0.6', transform: 'scale(1)' },
+                            '100%': { opacity: '0.9', transform: 'scale(1.08)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(1deg)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Gradient Background Atmosphere */
+        .prism-gradient-bg {
+            background: linear-gradient(135deg, #0c0714 0%, #1e0b36 25%, #3b0764 50%, #831843 75%, #0c0714 100%);
+        }
+        .prism-hero-atmosphere {
+            background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.35) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 30%, rgba(236, 72, 153, 0.3) 0%, transparent 45%),
+                        radial-gradient(circle at 50% 80%, rgba(124, 58, 237, 0.35) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 90%, rgba(249, 115, 22, 0.25) 0%, transparent 40%);
+        }
+        .prism-card-glass {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .prism-card-light {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #60a5fa 0%, #c084fc 35%, #f472b6 70%, #fb923c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-warm {
+            background: linear-gradient(135deg, #f472b6 0%, #fb923c 50%, #facc15 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0c0714; }
+        ::-webkit-scrollbar-thumb { background: #3b0764; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+        
+        .mask-edge-x {
+            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+        }
+    </style>
+</head>
+<body class="bg-[#0c0714] text-slate-100 font-sans antialiased selection:bg-brand-pink selection:text-white overflow-x-hidden">
+
+    <!-- NAVIGATION HEADER -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md bg-[#0c0714]/75 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+            
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-brand-blue via-brand-pink to-brand-coral p-[2px] transition-transform duration-300 group-hover:scale-105">
+                    <div class="w-full h-full bg-[#0c0714] rounded-[6px] flex items-center justify-center">
+                        <span class="text-xs font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-brand-blue via-brand-pink to-brand-coral">PR</span>
+                    </div>
+                </div>
+                <span class="text-2xl font-bold tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-slate-400 transition-all">Prism.</span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                <a href="#studio" class="hover:text-white transition-colors">Studio</a>
+                <a href="#schedule" class="hover:text-white transition-colors">Schedule</a>
+                <a href="#campaigns" class="hover:text-white transition-colors">Campaigns</a>
+                <a href="#analytics" class="hover:text-white transition-colors">Analytics</a>
+                <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-4">
+                <a href="#login" class="px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-sm transition-all duration-300 flex items-center gap-1.5 hover:shadow-[0_0_20px_rgba(236,72,153,0.3)] hover:border-brand-pink/50">
+                    <span>Login</span>
+                    <span class="text-xs">↗</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-300 hover:text-white focus:outline-none" aria-label="Toggle Navigation Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#180e29] border-b border-white/10 px-6 py-6 space-y-4">
+            <a href="#studio" class="block text-slate-200 hover:text-brand-pink text-lg font-medium">Studio</a>
+            <a href="#schedule" class="block text-slate-200 hover:text-brand-pink text-lg font-medium">Schedule</a>
+            <a href="#campaigns" class="block text-slate-200 hover:text-brand-pink text-lg font-medium">Campaigns</a>
+            <a href="#analytics" class="block text-slate-200 hover:text-brand-pink text-lg font-medium">Analytics</a>
+            <a href="#pricing" class="block text-slate-200 hover:text-brand-pink text-lg font-medium">Pricing</a>
+        </div>
+    </header>
+
+    <main class="pt-20">
+
+        <!-- ================= HERO SECTION ================= -->
+        <section class="relative min-h-[90vh] flex items-center justify-center pt-12 pb-24 overflow-hidden prism-gradient-bg">
+            <!-- Atmospheric Gradient Glows -->
+            <div class="absolute inset-0 prism-hero-atmosphere pointer-events-none"></div>
+            
+            <!-- Background Grid Texture -->
+            <div class="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:32px_32px] opacity-10 pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                    
+                    <!-- Left Hero Content -->
+                    <div class="lg:col-span-7 space-y-8 text-left">
+                        
+                        <!-- Beta Tag -->
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider text-brand-lime bg-brand-lime/10 border border-brand-lime/30 uppercase">
+                            <span class="w-2 h-2 rounded-full bg-brand-lime animate-ping"></span>
+                            BETA OPEN — FOR VISUAL PEOPLE
+                        </div>
+
+                        <!-- Main Expressive Statement -->
+                        <h1 class="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-[0.9] text-white lowercase">
+                            make<br>
+                            <span class="text-gradient italic font-serif font-normal">louder.</span><br>
+                            <span class="mt-2 block">ship</span>
+                            <span class="text-gradient-warm italic font-serif font-normal">weirder.</span>
+                        </h1>
+
+                        <!-- Editorial Supporting Copy -->
+                        <p class="text-lg sm:text-xl text-slate-300 max-w-xl font-normal leading-relaxed">
+                            Prism is a social studio for visual artists, designers, makers, creators, and social teams — plan, schedule, publish, and analyze your content across every platform without losing the plot or the vibe.
+                        </p>
+
+                        <!-- Hero Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="#login" class="px-8 py-4 rounded-full text-base font-bold text-white bg-gradient-to-r from-brand-blue via-brand-violet to-brand-pink hover:opacity-95 shadow-lg shadow-brand-pink/25 hover:shadow-brand-pink/40 transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2">
+                                <span>Login</span>
+                                <span class="text-sm">↗</span>
+                            </a>
+                            
+                            <a href="#tour" class="px-7 py-4 rounded-full text-base font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/15 backdrop-blur-md transition-all duration-300 flex items-center gap-3 group">
+                                <div class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-brand-pink transition-colors">
+                                    <svg class="w-3.5 h-3.5 text-white fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </div>
+                                <span>Watch the 60s tour</span>
+                            </a>
+                        </div>
+
+                        <!-- Social Proof Micro-strip -->
+                        <div class="pt-6 border-t border-white/10 flex flex-wrap items-center gap-8 text-xs text-slate-400 font-medium">
+                            <div>
+                                <span class="text-white font-bold text-base block">25,000+</span>
+                                Visual Creators
+                            </div>
+                            <div class="w-px h-8 bg-white/10"></div>
+                            <div>
+                                <span class="text-white font-bold text-base block">1M+</span>
+                                Posts Published
+                            </div>
+                            <div class="w-px h-8 bg-white/10"></div>
+                            <div>
+                                <span class="text-white font-bold text-base block">13+</span>
+                                Supported Platforms
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Visual Composition: Layered Editorial & UI -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[4/5] max-w-md mx-auto lg:max-w-none">
+                            
+                            <!-- Main Editorial Photography Card -->
+                            <div class="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl border border-white/10 group">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80" alt="Visual Creator Studio" class="w-full h-full object-cover filter brightness-90 contrast-105 group-hover:scale-105 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
+                            </div>
+
+                            <!-- Floating UI Card 1: Schedule Notification -->
+                            <div class="absolute -top-4 -left-6 sm:-left-8 prism-card-glass p-4 rounded-2xl shadow-2xl animate-float max-w-[240px] border border-white/20">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-pink to-brand-coral p-[1px] shrink-0">
+                                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover rounded-[11px]" alt="Art preview">
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="text-[10px] font-bold text-brand-pink tracking-wide uppercase">Scheduled · Fri 6:00 PM</div>
+                                        <div class="text-xs font-semibold text-white truncate">The Cyan Series, Vol. 3</div>
+                                        <div class="flex items-center gap-1.5 mt-1 text-[10px] text-slate-300">
+                                            <span>Instagram</span> • <span>TikTok</span> • <span>X</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Floating UI Card 2: Campaign Status -->
+                            <div class="absolute bottom-6 -left-6 sm:-left-10 prism-card-glass p-4 rounded-2xl shadow-2xl animate-float-delayed border border-white/20">
+                                <div class="flex items-center justify-between gap-4 mb-2">
+                                    <span class="text-xs font-bold text-white">Summer Drop '26</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-lime/20 text-brand-lime">ACTIVE</span>
+                                </div>
+                                <div class="w-48 bg-white/10 rounded-full h-2 overflow-hidden mb-2">
+                                    <div class="bg-gradient-to-r from-brand-blue via-brand-pink to-brand-coral h-full w-[78%]"></div>
+                                </div>
+                                <div class="flex justify-between text-[10px] text-slate-400">
+                                    <span>24 posts queued</span>
+                                    <span class="text-white font-medium">78% Published</span>
+                                </div>
+                            </div>
+
+                            <!-- Floating UI Card 3: Live Analytics Snippet -->
+                            <div class="absolute top-1/3 -right-6 sm:-right-8 prism-card-glass p-4 rounded-2xl shadow-2xl border border-white/20 hidden sm:block">
+                                <div class="text-[10px] font-medium text-slate-400">Campaign Reach</div>
+                                <div class="text-2xl font-bold text-white mt-0.5">148.2K</div>
+                                <div class="text-[10px] font-semibold text-emerald-400 flex items-center gap-0.5 mt-1">
+                                    <span>↑ 34.2%</span>
+                                    <span class="text-slate-400 font-normal">vs last week</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= LIVE ACTIVITY TICKER / MARQUEE ================= -->
+        <section class="py-6 bg-[#180e29] border-y border-white/10 overflow-hidden relative">
+            <div class="mask-edge-x relative w-full">
+                <div class="flex space-x-8 animate-marquee-slow hover:[animation-play-state:paused] whitespace-nowrap">
+                    
+                    <!-- Loop Items Set 1 -->
+                    <div class="flex items-center space-x-8 text-sm font-medium text-slate-300">
+                        <span class="flex items-center gap-2"><strong class="text-white">Instagram</strong> <span class="text-xs text-brand-pink">· 24.8K views</span></span>
+                        <span class="text-slate-600">✦</span>
+                        <span class="flex items-center gap-2"><strong class="text-white">TikTok</strong> <span class="text-xs text-brand-lime">· 8.2K likes</span></span>
+                        <span class="text-slate-600">✦</span>
+                        <span class="flex items-center gap-2"><strong class="text-white">YouTube</strong> <span class="text-xs text-brand-coral">· 12K views</span></span>
+                        <span class="text-slate-600">✦</span>
+                        <span class="flex items-center gap-2"><strong class="text-white">LinkedIn</strong> <span class="text-xs text-brand-blue">· 340 reactions</span></span>
+                        <span class="text-slate-600">✦</span>
+                        <span class="flex items-center gap-2"><strong class="text-white">X / Twitter</strong> <span class="text-xs text-brand-violet">· 1.8K reposts</span></span>
+                        <span class="text-slate-600">✦</span>
+                        <span class="flex items-center gap-2"><strong class="text-white">Pinterest</strong> <span class="text-xs text-brand-pink">· 4.1K saves</span></span>
+                        <span class="text-slate-600">✦</span>
+                        <span class="flex items-center gap-2"><strong class="text-white">Threads</strong> <span class="text-xs text-emerald-400">· 950 replies</span></span>
+                        <span class="text-slate-600">✦</span>
+                    </div>
+
+                    <!-- Loop Items Set 2 (Identical for seamless infinite loop) -->
+                    <div class="flex items-center space-x-8 text-sm font-medium text-slate-300">
+                        <span class="flex items-center gap-2"><strong class="text-white">Instagram</strong> <span class="text-xs text-brand-pink">· 24.8K views</span></span>
+                        <span class="text-slate-600">✦</span>
+                        <span class="flex items-center gap-2"><strong class="text-white">TikTok</strong> <span class="text-xs text-brand-lime">· 8.2K likes</span></span>
+                        <span class="text-slate-600">✦</span>
+                        <span class="flex items-center gap-2"><strong class="text-white">YouTube</strong> <span class="text-xs text-brand-coral">· 12K views</span></span>
+                        <span class="text-slate-600">✦</span>
+                        <span class="flex items-center gap-2"><strong class="text-white">LinkedIn</strong> <span class="text-xs text-brand-blue">· 340 reactions</span></span>
+                        <span class="text-slate-600">✦</span>
+                        <span class="flex items-center gap-2"><strong class="text-white">X / Twitter</strong> <span class="text-xs text-brand-violet">· 1.8K reposts</span></span>
+                        <span class="text-slate-600">✦</span>
+                        <span class="flex items-center gap-2"><strong class="text-white">Pinterest</strong> <span class="text-xs text-brand-pink">· 4.1K saves</span></span>
+                        <span class="text-slate-600">✦</span>
+                        <span class="flex items-center gap-2"><strong class="text-white">Threads</strong> <span class="text-xs text-emerald-400">· 950 replies</span></span>
+                        <span class="text-slate-600">✦</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SOCIAL PLATFORM ECOSYSTEM ================= -->
+        <section id="studio" class="py-24 bg-[#0c0714] relative">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-bold tracking-widest text-brand-pink uppercase mb-3">Universal Ecosystem</h2>
+                    <p class="text-4xl sm:text-5xl font-black text-white tracking-tight">One studio. Every visual channel.</p>
+                    <p class="text-slate-400 mt-4 text-base sm:text-lg">Prism connects natively to 13 social networks, translating your visual vision into native platform behaviors automatically.</p>
+                </div>
+
+                <!-- Ecosystem Interactive Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    
+                    <!-- Platform Card: Instagram -->
+                    <div class="prism-card-glass p-5 rounded-2xl hover:border-brand-pink/50 transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg mb-3 shadow-md group-hover:scale-110 transition-transform">IG</div>
+                        <h3 class="text-base font-bold text-white">Instagram</h3>
+                        <p class="text-xs text-slate-400 mt-1">Reels, Stories, Grid</p>
+                        <div class="mt-3 text-[10px] text-brand-pink font-semibold">❤️ Hearts & Saves</div>
+                    </div>
+
+                    <!-- Platform Card: TikTok -->
+                    <div class="prism-card-glass p-5 rounded-2xl hover:border-cyan-400/50 transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-cyan-400 font-bold text-lg mb-3 shadow-md group-hover:scale-110 transition-transform">TT</div>
+                        <h3 class="text-base font-bold text-white">TikTok</h3>
+                        <p class="text-xs text-slate-400 mt-1">Short Video & Sounds</p>
+                        <div class="mt-3 text-[10px] text-cyan-400 font-semibold">🎵 Floating Hearts</div>
+                    </div>
+
+                    <!-- Platform Card: YouTube -->
+                    <div class="prism-card-glass p-5 rounded-2xl hover:border-red-500/50 transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center text-white font-bold text-lg mb-3 shadow-md group-hover:scale-110 transition-transform">YT</div>
+                        <h3 class="text-base font-bold text-white">YouTube</h3>
+                        <p class="text-xs text-slate-400 mt-1">Shorts & Longform</p>
+                        <div class="mt-3 text-[10px] text-red-400 font-semibold">▶ Views & Subs</div>
+                    </div>
+
+                    <!-- Platform Card: X / Twitter -->
+                    <div class="prism-card-glass p-5 rounded-2xl hover:border-slate-400/50 transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-xl bg-black border border-slate-700 flex items-center justify-center text-white font-bold text-lg mb-3 shadow-md group-hover:scale-110 transition-transform">𝕏</div>
+                        <h3 class="text-base font-bold text-white">X / Twitter</h3>
+                        <p class="text-xs text-slate-400 mt-1">Posts & Threads</p>
+                        <div class="mt-3 text-[10px] text-slate-300 font-semibold">🔄 Reposts & Replies</div>
+                    </div>
+
+                    <!-- Platform Card: Pinterest -->
+                    <div class="prism-card-glass p-5 rounded-2xl hover:border-red-500/50 transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-xl bg-red-700 flex items-center justify-center text-white font-bold text-lg mb-3 shadow-md group-hover:scale-110 transition-transform">PN</div>
+                        <h3 class="text-base font-bold text-white">Pinterest</h3>
+                        <p class="text-xs text-slate-400 mt-1">Visual Pins & Boards</p>
+                        <div class="mt-3 text-[10px] text-red-300 font-semibold">📌 Visual Boards</div>
+                    </div>
+
+                    <!-- Platform Card: LinkedIn -->
+                    <div class="prism-card-glass p-5 rounded-2xl hover:border-blue-500/50 transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-xl bg-blue-700 flex items-center justify-center text-white font-bold text-lg mb-3 shadow-md group-hover:scale-110 transition-transform">LN</div>
+                        <h3 class="text-base font-bold text-white">LinkedIn</h3>
+                        <p class="text-xs text-slate-400 mt-1">Carousels & Updates</p>
+                        <div class="mt-3 text-[10px] text-blue-300 font-semibold">👏 Professional Reach</div>
+                    </div>
+
+                    <!-- Platform Card: Reddit -->
+                    <div class="prism-card-glass p-5 rounded-2xl hover:border-orange-500/50 transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-xl bg-orange-600 flex items-center justify-center text-white font-bold text-lg mb-3 shadow-md group-hover:scale-110 transition-transform">RD</div>
+                        <h3 class="text-base font-bold text-white">Reddit</h3>
+                        <p class="text-xs text-slate-400 mt-1">Community Threads</p>
+                        <div class="mt-3 text-[10px] text-orange-400 font-semibold">⬆ Upvotes & Discussions</div>
+                    </div>
+
+                    <!-- Platform Card: Threads -->
+                    <div class="prism-card-glass p-5 rounded-2xl hover:border-purple-400/50 transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-xl bg-black border border-slate-700 flex items-center justify-center text-white font-bold text-lg mb-3 shadow-md group-hover:scale-110 transition-transform">TH</div>
+                        <h3 class="text-base font-bold text-white">Threads</h3>
+                        <p class="text-xs text-slate-400 mt-1">Visual Discussions</p>
+                        <div class="mt-3 text-[10px] text-purple-300 font-semibold">💬 Conversation Cards</div>
+                    </div>
+
+                    <!-- Platform Card: Discord -->
+                    <div class="prism-card-glass p-5 rounded-2xl hover:border-indigo-500/50 transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg mb-3 shadow-md group-hover:scale-110 transition-transform">DC</div>
+                        <h3 class="text-base font-bold text-white">Discord</h3>
+                        <p class="text-xs text-slate-400 mt-1">Community Announcements</p>
+                        <div class="mt-3 text-[10px] text-indigo-300 font-semibold">👾 Server Drops</div>
+                    </div>
+
+                    <!-- Platform Card: Telegram -->
+                    <div class="prism-card-glass p-5 rounded-2xl hover:border-sky-400/50 transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500 flex items-center justify-center text-white font-bold text-lg mb-3 shadow-md group-hover:scale-110 transition-transform">TG</div>
+                        <h3 class="text-base font-bold text-white">Telegram</h3>
+                        <p class="text-xs text-slate-400 mt-1">Broadcast Channels</p>
+                        <div class="mt-3 text-[10px] text-sky-300 font-semibold">✈ Instant Messages</div>
+                    </div>
+
+                    <!-- Platform Card: Facebook -->
+                    <div class="prism-card-glass p-5 rounded-2xl hover:border-blue-600/50 transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold text-lg mb-3 shadow-md group-hover:scale-110 transition-transform">FB</div>
+                        <h3 class="text-base font-bold text-white">Facebook</h3>
+                        <p class="text-xs text-slate-400 mt-1">Pages, Groups & Video</p>
+                        <div class="mt-3 text-[10px] text-blue-400 font-semibold">👍 Engagement Counters</div>
+                    </div>
+
+                    <!-- Platform Card: Snapchat & WhatsApp -->
+                    <div class="prism-card-glass p-5 rounded-2xl hover:border-emerald-500/50 transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold text-lg mb-3 shadow-md group-hover:scale-110 transition-transform">WA</div>
+                        <h3 class="text-base font-bold text-white">WhatsApp & Snap</h3>
+                        <p class="text-xs text-slate-400 mt-1">Direct Stories & Updates</p>
+                        <div class="mt-3 text-[10px] text-emerald-300 font-semibold">🟢 Status Channels</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIDEO SHOWCASE SECTION ================= -->
+        <section id="tour" class="py-24 bg-[#180e29] border-t border-white/10 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-xs font-bold tracking-widest text-brand-lime uppercase mb-3">Live Demonstration</h2>
+                    <p class="text-4xl sm:text-5xl font-black text-white tracking-tight">See Prism in motion.</p>
+                    <p class="text-slate-300 mt-4 text-base sm:text-lg">Watch a social media manager take a complete multi-platform campaign from idea to published content across channels.</p>
+                </div>
+
+                <!-- Video Showcase Frame -->
+                <div class="relative max-w-5xl mx-auto rounded-3xl p-2 sm:p-4 bg-gradient-to-b from-white/15 to-white/5 border border-white/20 shadow-2xl backdrop-blur-xl">
+                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black group">
+                        
+                        <!-- Video Thumbnail / Presentation Poster -->
+                        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1600&q=80" alt="Prism Workflow Demonstration" class="w-full h-full object-cover filter brightness-75 group-hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- Play Button Overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <button class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-r from-brand-blue via-brand-pink to-brand-coral p-[2px] shadow-2xl transition-transform duration-300 group-hover:scale-110 focus:outline-none">
+                                <div class="w-full h-full bg-[#0c0714]/80 backdrop-blur-md rounded-full flex items-center justify-center">
+                                    <svg class="w-8 h-8 sm:w-10 sm:h-10 text-white fill-current ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </div>
+                            </button>
+                        </div>
+
+                        <!-- Workflow Phase Badges Overlay -->
+                        <div class="absolute bottom-6 left-6 right-6 hidden md:flex items-center justify-between px-6 py-3 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 text-xs font-semibold text-slate-300">
+                            <span class="text-brand-pink">01 PLAN</span>
+                            <span class="text-slate-5xl">→</span>
+                            <span class="text-brand-violet">02 CREATE</span>
+                            <span class="text-slate-5xl">→</span>
+                            <span class="text-brand-blue">03 CAMPAIGN</span>
+                            <span class="text-slate-5xl">→</span>
+                            <span class="text-brand-lime">04 SCHEDULE</span>
+                            <span class="text-slate-5xl">→</span>
+                            <span class="text-brand-coral">05 PUBLISH</span>
+                            <span class="text-slate-5xl">→</span>
+                            <span class="text-emerald-400">06 ANALYZE</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= PRODUCT WORKFLOW (LIGHT EDITORIAL SECTION) ================= -->
+        <section id="schedule" class="py-24 bg-slate-50 text-slate-900 relative">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                
+                <div class="max-w-2xl mb-20">
+                    <span class="text-xs font-bold tracking-widest text-brand-violet uppercase">Methodical Workflow</span>
+                    <h2 class="text-4xl sm:text-5xl font-black tracking-tight mt-2 text-slate-900">How visual stories get told.</h2>
+                    <p class="text-slate-600 mt-4 text-lg">Designed for visual clarity, Prism organizes the messy reality of multi-channel social management into an intuitive editorial rhythm.</p>
+                </div>
+
+                <!-- Workflow Step 01: Plan -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="text-4xl font-black text-slate-300">01</div>
+                        <h3 class="text-3xl font-bold text-slate-900">Plan the whole picture.</h3>
+                        <p class="text-slate-600 leading-relaxed">Map out visual themes, upcoming content drops, and multi-channel timelines. Organize multiple accounts and client brands without context switching.</p>
+                        <ul class="space-y-2 pt-2 text-sm font-medium text-slate-700">
+                            <li class="flex items-center gap-2"><span class="text-brand-violet">✓</span> Visual Content Calendar</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-violet">✓</span> Multi-Brand Workspaces</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-violet">✓</span> High-level Campaign Timelines</li>
+                        </ul>
+                    </div>
+                    <div class="lg:col-span-7">
+                        <div class="prism-card-light rounded-3xl p-6 bg-slate-100 border border-slate-200">
+                            <!-- Simulated Calendar UI -->
+                            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+                                <div class="flex justify-between items-center mb-6">
+                                    <div class="font-bold text-slate-900">August 2026 — Visual Queue</div>
+                                    <span class="text-xs bg-slate-100 px-3 py-1 rounded-full font-medium text-slate-600">Month View</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/60">
+                                        <div class="text-[10px] text-slate-400 font-bold">MON 10</div>
+                                        <div class="mt-2 h-16 rounded-lg bg-gradient-to-tr from-purple-200 to-pink-200 p-2 text-[10px] font-bold text-purple-900">Drop Teaser #1</div>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/60">
+                                        <div class="text-[10px] text-slate-400 font-bold">WED 12</div>
+                                        <div class="mt-2 h-16 rounded-lg bg-gradient-to-tr from-blue-200 to-cyan-200 p-2 text-[10px] font-bold text-blue-900">Behind the Scenes Video</div>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/60">
+                                        <div class="text-[10px] text-slate-400 font-bold">FRI 14</div>
+                                        <div class="mt-2 h-16 rounded-lg bg-gradient-to-tr from-amber-200 to-orange-200 p-2 text-[10px] font-bold text-amber-900">Official Launch Drop</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workflow Step 02: Create -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
+                    <div class="lg:col-span-7 order-2 lg:order-1">
+                        <div class="prism-card-light rounded-3xl p-6 bg-slate-100 border border-slate-200">
+                            <!-- Simulated Media Studio UI -->
+                            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="aspect-square rounded-xl overflow-hidden bg-slate-900 relative">
+                                    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=80" alt="Asset preview" class="w-full h-full object-cover">
+                                    <div class="absolute bottom-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] text-white font-medium">1080 × 1350 • 4K</div>
+                                </div>
+                                <div class="space-y-3 flex flex-col justify-between">
+                                    <div>
+                                        <div class="text-xs font-bold text-slate-400 uppercase">Caption Studio</div>
+                                        <p class="text-xs text-slate-800 mt-2 font-mono bg-slate-50 p-3 rounded-lg border border-slate-200">
+                                            The editorial studio series is finally here. Designed for creators who build with intention. ✨ #design #creative
+                                        </p>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <span class="px-2 py-1 bg-slate-100 rounded text-[10px] font-semibold text-slate-600">IG Preview</span>
+                                        <span class="px-2 py-1 bg-slate-100 rounded text-[10px] font-semibold text-slate-600">TikTok Adapt</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 space-y-4 order-1 lg:order-2">
+                        <div class="text-4xl font-black text-slate-300">02</div>
+                        <h3 class="text-3xl font-bold text-slate-900">Make the work worth sharing.</h3>
+                        <p class="text-slate-600 leading-relaxed">Craft media assets, fine-tune captions, and customize layout variants tailored specifically to each platform’s unique aesthetic expectations.</p>
+                        <ul class="space-y-2 pt-2 text-sm font-medium text-slate-700">
+                            <li class="flex items-center gap-2"><span class="text-brand-pink">✓</span> Platform-Specific Previews</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-pink">✓</span> Media Library & Hashtag Presets</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-pink">✓</span> Collaborative Asset Editing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Workflow Step 03: Schedule -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="text-4xl font-black text-slate-300">03</div>
+                        <h3 class="text-3xl font-bold text-slate-900">Schedule without losing the vibe.</h3>
+                        <p class="text-slate-600 leading-relaxed">Queue your imagery and video drops for optimal global engagement windows without compromising your creative momentum.</p>
+                        <ul class="space-y-2 pt-2 text-sm font-medium text-slate-700">
+                            <li class="flex items-center gap-2"><span class="text-brand-blue">✓</span> Smart Queue Automation</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-blue">✓</span> Timezone Syncing</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-blue">✓</span> Automated First Comment Pinning</li>
+                        </ul>
+                    </div>
+                    <div class="lg:col-span-7">
+                        <div class="prism-card-light rounded-3xl p-6 bg-slate-100 border border-slate-200">
+                            <!-- Simulated Queue UI -->
+                            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-3">
+                                <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200/60">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-slate-900 overflow-hidden shrink-0">
+                                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                                        </div>
+                                        <div>
+                                            <div class="text-xs font-bold text-slate-900">Architectural Silence Vol. II</div>
+                                            <div class="text-[10px] text-slate-500">Instagram, Pinterest • Today at 7:30 PM</div>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700">QUEUED</span>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200/60">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-slate-900 overflow-hidden shrink-0">
+                                            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=120&q=80" class="w-full h-full object-cover">
+                                        </div>
+                                        <div>
+                                            <div class="text-xs font-bold text-slate-900">Founder Dialogue Short</div>
+                                            <div class="text-[10px] text-slate-500">TikTok, YouTube Shorts • Tomorrow at 10:00 AM</div>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700">READY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= DEDICATED CAMPAIGN SECTION ================= -->
+        <section id="campaigns" class="py-24 bg-[#0c0714] relative border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+                    <div class="lg:col-span-6 space-y-6">
+                        <span class="text-xs font-bold tracking-widest text-brand-coral uppercase">The Organizational Brain</span>
+                        <h2 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-none">
+                            Think in campaigns.<br>
+                            <span class="text-gradient">Not isolated posts.</span>
+                        </h2>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                            Stop treating social media like an endless content treadmill. Prism lets you organize product drops, brand launches, events, and seasonal initiatives into cohesive, trackable campaign hubs.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-6">
+                        <div class="prism-card-glass p-8 rounded-3xl border border-brand-coral/30 relative">
+                            <div class="absolute -top-3 -right-3 px-3 py-1 rounded-full text-xs font-bold bg-brand-coral text-white shadow-lg">CORE FEATURE</div>
+                            <h3 class="text-xl font-bold text-white mb-2">Campaign Hub Architecture</h3>
+                            <p class="text-xs text-slate-400 mb-6">One campaign → Cross-channel distribution → Unified performance tracking.</p>
+
+                            <!-- Flow Architecture Graphic -->
+                            <div class="space-y-4">
+                                <div class="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-3 h-3 rounded-full bg-brand-coral"></div>
+                                        <span class="text-sm font-bold text-white">Summer Drop '26</span>
+                                    </div>
+                                    <span class="text-xs text-slate-400">24 Assets • 6 Channels</span>
+                                </div>
+                                <div class="pl-6 border-l-2 border-dashed border-white/20 space-y-2 text-xs text-slate-300">
+                                    <div class="p-2 rounded bg-white/5">├ IG Reel Teasers (3 Scheduled)</div>
+                                    <div class="p-2 rounded bg-white/5">├ TikTok Product Demos (5 Scheduled)</div>
+                                    <div class="p-2 rounded bg-white/5">├ Pinterest Lookbook Pins (10 Scheduled)</div>
+                                    <div class="p-2 rounded bg-white/5">└ X / Twitter Announcement Threads</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= ANALYTICS SECTION (DARK / HIGH IMPACT) ================= -->
+        <section id="analytics" class="py-24 bg-[#180e29] relative border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-bold tracking-widest text-brand-pink uppercase mb-3">Actionable Intelligence</h2>
+                    <p class="text-4xl sm:text-5xl font-black text-white tracking-tight">See what actually moves people.</p>
+                    <p class="text-slate-300 mt-4 text-lg">Understand engagement across platforms through a clean visual interface designed for creative direction, not just raw math.</p>
+                </div>
+
+                <!-- Simulated Analytics Dashboard -->
+                <div class="prism-card-glass rounded-3xl p-6 lg:p-8 border border-white/10">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="text-xs text-slate-400">Total Impressions</div>
+                            <div class="text-3xl font-black text-white mt-1">1.28M</div>
+                            <div class="text-xs text-emerald-400 font-semibold mt-1">↑ 24.5% this month</div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="text-xs text-slate-400">Engagement Rate</div>
+                            <div class="text-3xl font-black text-white mt-1">6.4%</div>
+                            <div class="text-xs text-emerald-400 font-semibold mt-1">2.1× industry benchmark</div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="text-xs text-slate-400">Content Saves</div>
+                            <div class="text-3xl font-black text-white mt-1">42.1K</div>
+                            <div class="text-xs text-brand-pink font-semibold mt-1">High purchase intent</div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="text-xs text-slate-400">Audience Growth</div>
+                            <div class="text-3xl font-black text-white mt-1">+18.4K</div>
+                            <div class="text-xs text-brand-coral font-semibold mt-1">Across 5 primary channels</div>
+                        </div>
+                    </div>
+
+                    <!-- Actionable Insights Highlight Box -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-brand-violet/30 to-brand-pink/30 border border-brand-pink/30">
+                        <div class="text-xs font-bold text-brand-pink uppercase tracking-wider mb-2">💡 Strategic Insight Highlight</div>
+                        <p class="text-base font-semibold text-white">“Your Instagram Video Reels receive 2.4× more engagement than single-image posts. Your audience responds strongest between 6 PM and 8 PM EST.”</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= EDITORIAL TESTIMONIAL MARQUEE ================= -->
+        <section class="py-24 bg-[#0c0714] border-t border-white/10 overflow-hidden relative">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 mb-12">
+                <span class="text-xs font-bold tracking-widest text-brand-lime uppercase">Creator Voices</span>
+                <h2 class="text-4xl font-black text-white tracking-tight mt-1">Loved by people who make things.</h2>
+            </div>
+
+            <!-- Testimonial Infinite Marquee -->
+            <div class="mask-edge-x relative w-full">
+                <div class="flex space-x-6 animate-marquee-fast hover:[animation-play-state:paused]">
+                    
+                    <!-- Card 1 -->
+                    <div class="w-[350px] sm:w-[420px] prism-card-glass p-6 rounded-3xl border border-white/10 shrink-0">
+                        <p class="text-slate-200 text-sm italic font-serif leading-relaxed mb-6">“Prism finally lets me see the entire campaign atmosphere instead of stressing over one post at a time.”</p>
+                        <div class="flex items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" class="w-10 h-10 rounded-full object-cover" alt="Avatar">
+                            <div>
+                                <div class="text-xs font-bold text-white">Zhou Jason</div>
+                                <div class="text-[10px] text-slate-400">Creative Director • Studio Mono</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="w-[350px] sm:w-[420px] prism-card-glass p-6 rounded-3xl border border-white/10 shrink-0">
+                        <p class="text-slate-200 text-sm italic font-serif leading-relaxed mb-6">“The multi-platform queue saved our launch. We published across 8 channels seamlessly without losing our visual identity.”</p>
+                        <div class="flex items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" class="w-10 h-10 rounded-full object-cover" alt="Avatar">
+                            <div>
+                                <div class="text-xs font-bold text-white">Marcus Vance</div>
+                                <div class="text-[10px] text-slate-400">Visual Artist & Maker</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="w-[350px] sm:w-[420px] prism-card-glass p-6 rounded-3xl border border-white/10 shrink-0">
+                        <p class="text-slate-200 text-sm italic font-serif leading-relaxed mb-6">“Most social schedulers look like Excel spreadsheets. Prism feels like a high-end design studio.”</p>
+                        <div class="flex items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80" class="w-10 h-10 rounded-full object-cover" alt="Avatar">
+                            <div>
+                                <div class="text-xs font-bold text-white">Elena Rostova</div>
+                                <div class="text-[10px] text-slate-400">Head of Brand • Kroma Agency</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 (Duplicate for seamless marquee) -->
+                    <div class="w-[350px] sm:w-[420px] prism-card-glass p-6 rounded-3xl border border-white/10 shrink-0">
+                        <p class="text-slate-200 text-sm italic font-serif leading-relaxed mb-6">“Prism finally lets me see the entire campaign atmosphere instead of stressing over one post at a time.”</p>
+                        <div class="flex items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" class="w-10 h-10 rounded-full object-cover" alt="Avatar">
+                            <div>
+                                <div class="text-xs font-bold text-white">Zhou Jason</div>
+                                <div class="text-[10px] text-slate-400">Creative Director • Studio Mono</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PRICING SECTION ================= -->
+        <section id="pricing" class="py-24 bg-slate-50 text-slate-900 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-bold tracking-widest text-brand-violet uppercase">Transparent Plans</span>
+                    <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 mt-2">Start free. Upgrade as you scale.</h2>
+                    <p class="text-slate-600 mt-4 text-base sm:text-lg">Simple, transparent options for independent visual creators and growing agency studios.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Free Tier -->
+                    <div class="p-8 rounded-3xl bg-white border border-slate-200 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Free Studio</h3>
+                            <p class="text-xs text-slate-500 mt-1">For solo creators getting started.</p>
+                            <div class="text-4xl font-black text-slate-900 my-6">$0 <span class="text-xs font-normal text-slate-500">/ forever</span></div>
+                            <ul class="space-y-3 text-xs font-medium text-slate-700">
+                                <li class="flex items-center gap-2"><span class="text-emerald-600">✓</span> Up to 3 Social Accounts</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-600">✓</span> 30 Scheduled Posts / mo</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-600">✓</span> Basic Visual Calendar</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-600">✓</span> Standard Analytics</li>
+                            </ul>
+                        </div>
+                        <a href="#login" class="mt-8 w-full py-3 rounded-full text-center text-xs font-bold bg-slate-100 text-slate-800 hover:bg-slate-200 transition-colors">Get Started Free</a>
+                    </div>
+
+                    <!-- Pro Tier (Featured) -->
+                    <div class="p-8 rounded-3xl bg-slate-900 text-white border-2 border-brand-pink relative flex flex-col justify-between shadow-xl">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[10px] font-extrabold bg-gradient-to-r from-brand-pink to-brand-coral text-white tracking-wider uppercase">MOST POPULAR</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Pro Creator</h3>
+                            <p class="text-xs text-slate-400 mt-1">For active visual makers & brands.</p>
+                            <div class="text-4xl font-black text-white my-6">$29 <span class="text-xs font-normal text-slate-400">/ month</span></div>
+                            <ul class="space-y-3 text-xs font-medium text-slate-300">
+                                <li class="flex items-center gap-2"><span class="text-brand-pink">✓</span> Up to 12 Social Accounts</li>
+                                <li class="flex items-center gap-2"><span class="text-brand-pink">✓</span> Unlimited Scheduled Posts</li>
+                                <li class="flex items-center gap-2"><span class="text-brand-pink">✓</span> Full Campaign Studio Hub</li>
+                                <li class="flex items-center gap-2"><span class="text-brand-pink">✓</span> Strategic Insights & Analytics</li>
+                                <li class="flex items-center gap-2"><span class="text-brand-pink">✓</span> Multi-Platform Adaptation</li>
+                            </ul>
+                        </div>
+                        <a href="#login" class="mt-8 w-full py-3 rounded-full text-center text-xs font-bold bg-gradient-to-r from-brand-blue via-brand-pink to-brand-coral text-white hover:opacity-90 transition-opacity">Start Pro Free Trial</a>
+                    </div>
+
+                    <!-- Agency Tier -->
+                    <div class="p-8 rounded-3xl bg-white border border-slate-200 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Agency Studio</h3>
+                            <p class="text-xs text-slate-500 mt-1">For creative teams & studios.</p>
+                            <div class="text-4xl font-black text-slate-900 my-6">$89 <span class="text-xs font-normal text-slate-500">/ month</span></div>
+                            <ul class="space-y-3 text-xs font-medium text-slate-700">
+                                <li class="flex items-center gap-2"><span class="text-emerald-600">✓</span> Unlimited Social Accounts</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-600">✓</span> Unlimited Team Workspaces</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-600">✓</span> Client Approval Workflows</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-600">✓</span> Custom White-label Reports</li>
+                            </ul>
+                        </div>
+                        <a href="#login" class="mt-8 w-full py-3 rounded-full text-center text-xs font-bold bg-slate-100 text-slate-800 hover:bg-slate-200 transition-colors">Contact Studio Sales</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FAQ ACCORDION SECTION ================= -->
+        <section class="py-24 bg-[#0c0714] relative border-t border-white/10">
+            <div class="max-w-4xl mx-auto px-6 lg:px-12">
+                
+                <div class="text-center mb-16">
+                    <span class="text-xs font-bold tracking-widest text-brand-pink uppercase">Clear Answers</span>
+                    <h2 class="text-4xl font-black text-white tracking-tight mt-2">Frequently Asked Questions</h2>
+                </div>
+
+                <div class="space-y-4">
+                    
+                    <details class="group prism-card-glass p-6 rounded-2xl border border-white/10 [&_summary::-webkit-details-marker]:hidden cursor-pointer">
+                        <summary class="flex items-center justify-between text-base font-bold text-white">
+                            <span>Which social platforms does Prism support natively?</span>
+                            <span class="text-brand-pink group-open:rotate-180 transition-transform">↓</span>
+                        </summary>
+                        <p class="text-slate-300 text-sm mt-4 leading-relaxed">
+                            Prism connects directly with 13 major networks: Instagram, TikTok, YouTube, X (Twitter), Pinterest, LinkedIn, Reddit, Threads, Discord, Telegram, Facebook, WhatsApp, and Snapchat.
+                        </p>
+                    </details>
+
+                    <details class="group prism-card-glass p-6 rounded-2xl border border-white/10 [&_summary::-webkit-details-marker]:hidden cursor-pointer">
+                        <summary class="flex items-center justify-between text-base font-bold text-white">
+                            <span>What makes Prism different from standard scheduling tools?</span>
+                            <span class="text-brand-pink group-open:rotate-180 transition-transform">↓</span>
+                        </summary>
+                        <p class="text-slate-300 text-sm mt-4 leading-relaxed">
+                            Prism is built as a creative studio first. Instead of generic tabular queues, Prism organizes your social media operational workflow into visual campaign hubs, editorial asset previews, and strategic multi-channel stories.
+                        </p>
+                    </details>
+
+                    <details class="group prism-card-glass p-6 rounded-2xl border border-white/10 [&_summary::-webkit-details-marker]:hidden cursor-pointer">
+                        <summary class="flex items-center justify-between text-base font-bold text-white">
+                            <span>Can I manage multiple client brands or agencies?</span>
+                            <span class="text-brand-pink group-open:rotate-180 transition-transform">↓</span>
+                        </summary>
+                        <p class="text-slate-300 text-sm mt-4 leading-relaxed">
+                            Yes. The Agency Studio plan offers isolated client workspaces, role-based approval permissions for team members, and custom branded client reporting.
+                        </p>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FINAL HIGH-IMPACT GRADIENT CTA ================= -->
+        <section class="py-28 relative overflow-hidden prism-gradient-bg border-t border-white/10">
+            <div class="absolute inset-0 prism-hero-atmosphere pointer-events-none"></div>
+
+            <div class="max-w-5xl mx-auto px-6 lg:px-12 relative z-10 text-center space-y-8">
+                <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-widest text-white bg-white/10 border border-white/20 uppercase backdrop-blur-md">
+                    BECOME PART OF THE BETA
+                </span>
+
+                <h2 class="text-5xl sm:text-7xl font-black tracking-tight text-white leading-none">
+                    Your next campaign<br>
+                    <span class="text-gradient-warm italic font-serif font-normal">starts here.</span>
+                </h2>
+
+                <p class="text-slate-200 text-lg sm:text-xl max-w-2xl mx-auto font-normal leading-relaxed">
+                    Plan the work. Make the content. Schedule everywhere. See what moves people.
+                </p>
+
+                <div class="flex flex-wrap justify-center items-center gap-4 pt-4">
+                    <a href="#login" class="px-9 py-4 rounded-full text-base font-bold text-slate-950 bg-white hover:bg-slate-100 shadow-2xl transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <span>Login</span>
+                        <span class="text-sm">↗</span>
+                    </a>
+                    <a href="#tour" class="px-8 py-4 rounded-full text-base font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md transition-all">
+                        Watch the 60s tour
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0c0714] border-t border-white/10 py-16 text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
+                
+                <div class="col-span-2 space-y-4">
+                    <span class="text-2xl font-bold tracking-tight text-white block">Prism.</span>
+                    <p class="text-slate-400 max-w-xs leading-relaxed">
+                        The visual social studio for artists, creators, and teams who care about how their work looks and performs.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="font-bold text-white mb-4 uppercase tracking-wider text-[10px]">Product</div>
+                    <ul class="space-y-2.5">
+                        <li><a href="#studio" class="hover:text-white transition-colors">Studio</a></li>
+                        <li><a href="#schedule" class="hover:text-white transition-colors">Schedule</a></li>
+                        <li><a href="#campaigns" class="hover:text-white transition-colors">Campaigns</a></li>
+                        <li><a href="#analytics" class="hover:text-white transition-colors">Analytics</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition-colors">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="font-bold text-white mb-4 uppercase tracking-wider text-[10px]">Resources</div>
+                    <ul class="space-y-2.5">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Editorial Guides</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Release Notes</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Brand Kit</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="font-bold text-white mb-4 uppercase tracking-wider text-[10px]">Social</div>
+                    <ul class="space-y-2.5">
+                        <li><a href="#" class="hover:text-white transition-colors">Instagram</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">TikTok</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">X / Twitter</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">YouTube</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-slate-500">
+                <div>© 2026 Prism Studio Inc. All rights reserved.</div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-slate-400">Privacy Policy</a>
+                    <a href="#" class="hover:text-slate-400">Terms of Service</a>
+                    <a href="#" class="hover:text-slate-400">Cookie Settings</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Navigation Toggle Script -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
